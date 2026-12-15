@@ -1,0 +1,20 @@
+# Secrets — NEVER commit the Gemini API key (Guidelines §3.2 / Mandatory Rules)
+local.properties
+
+# Build outputs
+.gradle/
+build/
+app/build/
+*/build/
+
+# Android Studio / IDE
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

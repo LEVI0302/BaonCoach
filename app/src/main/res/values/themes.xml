@@ -1,0 +1,9 @@
+<resources>
+    <!-- Platform theme only (no AppCompat dependency needed for Compose).
+         The real Material 3 colour system is applied in Theme.kt. -->
+    <style name="Theme.BaonCoach" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>
