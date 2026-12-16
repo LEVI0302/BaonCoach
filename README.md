@@ -173,7 +173,8 @@ BaonCoach/
 
 - [x] **M1 (Wk 15):** `docs/M1_CONCEPT_BRIEF.md` + Figma frames (link at the
       top of this README) built from its §3 blueprint.
-- [ ] **M2 (Wk 16):** this scaffold runs with 6+ screens + sample data flow.
+- [x] **M2 (Wk 16):** this scaffold runs with 6+ screens + sample data flow
+      (verified: full emulator walkthrough + cold launch on a physical phone).
 - [ ] **M3 (Wk 17):** live Gemini tested on device with *your* key; add your
       own device-test entries + bugs to `AI_LOG.md` §D; `.gitignore` verified.
 - [ ] **M4 (Wk 18):** `<LastName>_BaonCoach.apk`, GitHub repo (exclude

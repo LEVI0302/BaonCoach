@@ -83,8 +83,9 @@ Tested **during scaffolding on the dev PC (15 Dec 2026)**:
 
 - [x] Install on emulator (`Medium_Phone_API_37.0`): `adb install` Success, cold
       launch `Status: ok`, process alive through the full walkthrough, zero
-      FATAL lines in logcat. (Renaming to `<LastName>_BaonCoach.apk` and the
-      physical-phone test are still yours in Week 17.)
+      FATAL lines in logcat. Phone install + cold launch also verified 15 Dec on
+      the SM-F741W; renaming to `<LastName>_BaonCoach.apk` and running the
+      flow tests on the phone are still yours in Week 17.)
 - [ ] **Live** Gemini happy path with *your* key: Smart Categorize (jeep fare) returns Live-Gemini chip; Weekly Coach generates a live plan.
 - [x] Persistence (emulator): added the jeep expense + generated a coach plan →
       force-stop → relaunch → Home shows normally (onboarding skipped) and the
