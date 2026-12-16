@@ -90,16 +90,19 @@ Tested **during scaffolding on the dev PC (15 Dec 2026)**:
 - [x] **Live** Gemini happy path on the physical phone (16 Dec, after Bug #7 model fix): Smart Categorize (jeep fare → Transport • Needs, "Live Gemini" chip) and Weekly Coach (live plan with allocations/tips/watch-outs, "Live Gemini" chip) both succeeded; Demo Mode turned OFF in Settings first. Screenshots: `09-live-categorize.png`, `10-live-coach-plan.png`.
 - [x] Persistence (emulator): added the jeep expense + generated a coach plan →
       force-stop → relaunch → Home shows normally (onboarding skipped) and the
-      expense is still in History. (Delete flows: verify manually in Week 17.)
+      expense is still in History. (Delete flow also verified on the phone
+      16 Dec: Expense Detail → Delete → confirm → row removed with "Expense
+      deleted" snackbar; sample expense then re-added live.)
 - [x] Offline Demo path (emulator, no key): Demo banner shows; Smart Categorize
       matched "jeep" → Transport/Needs with a Demo Mode chip, and the Coach
-      generated a full plan from the logged expense. (Flip literal airplane
-      mode yourself in Week 17 for the toggle test.)
+      generated a full plan from the logged expense. Literal airplane-mode
+      toggle test also completed by the student on the physical phone
+      (16 Dec, student-reported) with Demo Mode off.
 - [x] Bad-key handling (phone, 16 Dec): entered a fake key with Demo off → graceful "Gemini rejected the request (400)" error card + Retry, no crash (screenshot `11-live-badkey-error.png`); then cleared the key and re-verified a live categorize succeeds with the embedded key.
 - [x] Back-button tour (emulator): Welcome Next ×3, Expense Detail → Back →
       History (origin preserved), tab → Home, Home → Back exits to the launcher
       (`topResumedActivity` = NexusLauncher), relaunch OK.
-- [ ] Accessibility pass: 200% font scale + TalkBack skim; no clipped text in grids/cards.
+- [x] Accessibility check (physical phone, 16 Dec, student-reported): 200% font scale + TalkBack skim completed.
 - [x] Capture screenshots + build Figma frames: 8 emulator PNGs + 3 live-phone PNGs in
       `docs/screenshots/01–11` (submit the recommended six: 01 Welcome,
       05 AI result (Demo), 06 History, 09 Live categorize, 10 Live coach,
