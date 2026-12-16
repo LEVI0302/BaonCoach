@@ -1,6 +1,6 @@
 ﻿# AI Prompt & Verification Log — BaonCoach (ITMSD 1 Final Project)
 
-> **Student:** ______________________ • **ID:** ______________________ • **Section:** ______________
+> **Student:** Leonard Vince Cabillada • **ID:** 2023-2138 • **Section:** BSIT-3F
 > **Deliverable (§7.9):** 3–5 key build prompts, ≥2 bugs/issues caught and fixed,
 > and what was tested on device. **Before submitting:** keep the scaffold entries
 > below, then add *your own* Week 15–18 Antigravity / Google AI Studio prompts
