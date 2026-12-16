@@ -8,9 +8,9 @@ Native Android (Kotlin + Jetpack Compose Material 3) + Google Gemini API
 Settings — editable frames mirroring the Compose screens. Set the file's
 sharing to "Anyone with the link can view" in Figma before submitting.)
 
-> **Fill in before submission:** Student Name: ______________________  
-> Student ID: ______________________ • Year & Section: ______________
-> Final APK name: `<LastName>_BaonCoach.apk` (e.g. `DelaCruz_BaonCoach.apk`)
+> **Fill in before submission:** Student Name: Leonard Vince Cabillada  
+> Student ID: 2023-2138 • Year & Section: BSIT-3F
+> Final APK name: Cabillada_BaonCoach.apk 
 
 ---
 
