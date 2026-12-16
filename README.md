@@ -182,10 +182,12 @@ BaonCoach/
       top of this README) built from its §3 blueprint.
 - [x] **M2 (Wk 16):** this scaffold runs with 6+ screens + sample data flow
       (verified: full emulator walkthrough + cold launch on a physical phone).
-- [ ] **M3 (Wk 17):** live Gemini tested on device with *your* key; add your
-      own device-test entries + bugs to `AI_LOG.md` §D; `.gitignore` verified.
+- [x] **M3 (Wk 17):** live Gemini tested on the physical phone (16 Dec:
+      categorize + coach with Live Gemini chips, after the Bug #7 model fix);
+      device-test entries + bugs logged in `AI_LOG.md` §C/§D; `.gitignore`
+      key hygiene verified (tracked-files secret scan clean).
 - [ ] **M4 (Wk 18):** `<LastName>_BaonCoach.apk`, GitHub repo (exclude
-      `build/`, `.gradle/`, `local.properties`), `docs/screenshots/` (8 emulator captures in 01–08; submit the best 4–6),
+      `build/`, `.gradle/`, `local.properties`), `docs/screenshots/` (11 captures in 01–11; submit the recommended six),
       `AI_LOG.md`, 5–7 min live demo + defense (cheat sheet below).
 
 ## 10. Defense cheat sheet (likely Q&A)
