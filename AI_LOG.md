@@ -122,6 +122,6 @@ git status --short                  # local.properties / build/ must NOT appear
 
 | Date | Tool (Antigravity / AI Studio / other) | Prompt you used (shorten, keep intent) | Output you kept / rejected + how you verified it |
 |---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
+| 15 Dec 2026 | AI coding assistant | "Based on what's on the pictures, can you help me make a project?" — chose Track C Smart Weekly Allowance & Budget Coach, Kotlin + Jetpack Compose, Gemini structured JSON, secure key handling + labelled Demo Mode | Kept the scaffolded app; verified with `assembleDebug`, 6 JVM unit tests, and `lintDebug` passing, then ran it on emulator |
+| 15 Dec 2026 | AI coding assistant + Figma | "Create Figma now" — generate the app screens in Figma from the M1 blueprint (teal/amber tokens, 7 frames) | Kept the 7-frame Figma file; verified it is fully editable and publicly viewable via the share link in a logged-out browser |
+| 16 Dec 2026 | AI coding assistant + physical phone (SM-F741W) | "Can you test it in my phone?" — run live Smart Categorize and Weekly Coach on device with Demo Mode off | Kept the live results (Transport • Needs, live plan, "Live Gemini" chips; screenshots 09–10); testing exposed Bug #7 (retired model 404 + 503 spikes), fixed with the model fallback chain and re-verified live, including the bad-key error test |
