@@ -54,7 +54,7 @@ Full texts: `app/src/main/java/com/dorsu/baoncoach/data/GeminiClient.kt`.
 | # | Date | Your bug (device/emulator) | Cause you found | Fix you applied |
 |---|---|---|---|---|
 | 6 | 15 Dec 2026 (emulator screenshot) | Welcome dots/Next button floated mid-screen with a huge empty bottom half on a tall phone (2400px emulator) | The whole page was one scrollable Column, so children packed at the top | Restructured `WelcomeScreen`: hero/form now live in a weighted scroll area and dots/buttons are pinned below it | Rebuilt + reinstalled; new `01-welcome.png` shows Next pinned near the bottom (y≈2098/2400). (Note: the first automated run also hit a slow-emulator "System UI isn't responding" dialog — the app rendered correctly behind it; dismissed via Wait + disabled window animations for testing.) |
-| 7 | | | | |
+| 7 | 16 Dec 2026 (live phone test) | Live categorize failed HTTP 404 "model not found" (`gemini-2.5-flash`); after switching models, coach calls intermittently hit HTTP 503 "model currently experiencing high demand" | Google retired `gemini-2.5-flash` for new users (404 message; `/models` list showed 71 models and the key itself was valid); the `3.5-flash-lite` pool then saturated intermittently (503 even for short prompts at times, while the same call succeeded minutes earlier) | Probed candidates with the app's exact JSON requests: `gemini-3.5-flash-lite` 200/1.3s categorize when available (Google's suggested replacement), `gemini-3.1-flash-lite` coach 200/2.4s, `gemini-3.5-flash` 200/12s. Set primary to `gemini-3.5-flash-lite`, added automatic **503 fallback chain** (lite → 3.1-flash-lite → 3.5-flash), raised token caps (2048/4096), last-JSON-part picker for thinking models, and string-percent/numeric-tip guards. Rebuilt and retested live on the phone: categorize + coach both succeed with "Live Gemini" chips (screenshots 09/10); bad-key (400) and 503 error cards both handled gracefully with Retry |
 
 ## D. Verification — what was tested, and what is still on you
 
@@ -84,9 +84,10 @@ Tested **during scaffolding on the dev PC (15 Dec 2026)**:
 - [x] Install on emulator (`Medium_Phone_API_37.0`): `adb install` Success, cold
       launch `Status: ok`, process alive through the full walkthrough, zero
       FATAL lines in logcat. Phone install + cold launch also verified 15 Dec on
-      the SM-F741W; renaming to `<LastName>_BaonCoach.apk` and running the
-      flow tests on the phone are still yours in Week 17.)
-- [ ] **Live** Gemini happy path with *your* key: Smart Categorize (jeep fare) returns Live-Gemini chip; Weekly Coach generates a live plan.
+      the SM-F741W and the full flow tests were run live on it 16 Dec (see
+      Live bullet below); renaming to `<LastName>_BaonCoach.apk` is still
+      yours in Week 17.)
+- [x] **Live** Gemini happy path on the physical phone (16 Dec, after Bug #7 model fix): Smart Categorize (jeep fare → Transport • Needs, "Live Gemini" chip) and Weekly Coach (live plan with allocations/tips/watch-outs, "Live Gemini" chip) both succeeded; Demo Mode turned OFF in Settings first. Screenshots: `09-live-categorize.png`, `10-live-coach-plan.png`.
 - [x] Persistence (emulator): added the jeep expense + generated a coach plan →
       force-stop → relaunch → Home shows normally (onboarding skipped) and the
       expense is still in History. (Delete flows: verify manually in Week 17.)
@@ -94,15 +95,15 @@ Tested **during scaffolding on the dev PC (15 Dec 2026)**:
       matched "jeep" → Transport/Needs with a Demo Mode chip, and the Coach
       generated a full plan from the logged expense. (Flip literal airplane
       mode yourself in Week 17 for the toggle test.)
-- [ ] Bad-key handling: enter a wrong key, Demo off → friendly "key was rejected" error (no crash), then fix it back.
+- [x] Bad-key handling (phone, 16 Dec): entered a fake key with Demo off → graceful "Gemini rejected the request (400)" error card + Retry, no crash (screenshot `11-live-badkey-error.png`); then cleared the key and re-verified a live categorize succeeds with the embedded key.
 - [x] Back-button tour (emulator): Welcome Next ×3, Expense Detail → Back →
       History (origin preserved), tab → Home, Home → Back exits to the launcher
       (`topResumedActivity` = NexusLauncher), relaunch OK.
 - [ ] Accessibility pass: 200% font scale + TalkBack skim; no clipped text in grids/cards.
-- [x] Capture screenshots + build Figma frames: 8 emulator PNGs in
-      `docs/screenshots/01–08` (submit the recommended six: 01 Welcome,
-      03 Home, 05 AI result, 06 History, 07 Coach plan, 08 History after
-      restart) and the 7-frame Figma file in P6 above.
+- [x] Capture screenshots + build Figma frames: 8 emulator PNGs + 3 live-phone PNGs in
+      `docs/screenshots/01–11` (submit the recommended six: 01 Welcome,
+      05 AI result (Demo), 06 History, 09 Live categorize, 10 Live coach,
+      11 Bad-key error) and the 7-frame Figma file in P6 above.
 
 ## E. Key-security verification (run before every commit/submission)
 

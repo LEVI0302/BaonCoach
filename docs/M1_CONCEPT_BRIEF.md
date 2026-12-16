@@ -80,5 +80,5 @@ library download needed; launcher icon = wallet + peso coin (adaptive icon).
       variable collection (design-library search returned no components on this
       student plan, so a local `Button/Primary` component carries the reuse);
       all primary targets are ≥52px tall in the frames.
-- [x] Dropped 8 PNGs from the *running app* (emulator `docs/screenshots/01–08`; submit the recommended six: 01, 03, 05, 06, 07, 08)
+- [x] Dropped 11 PNGs from the *running app* (8 emulator `docs/screenshots/01–08` + 3 live-phone `09–11`; submit the recommended six: 01, 05, 06, 09, 10, 11)
       into `docs/screenshots/` for the M4 submission (guideline §7.8).

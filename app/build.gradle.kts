@@ -39,7 +39,7 @@ android {
         buildConfigField("String", "GEMINI_API_KEY", escapedProperty("GEMINI_API_KEY", ""))
         buildConfigField(
             "String", "GEMINI_MODEL",
-            escapedProperty("GEMINI_MODEL", "gemini-2.5-flash")
+            escapedProperty("GEMINI_MODEL", "gemini-3.5-flash-lite")
         )
     }
 

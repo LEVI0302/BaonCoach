@@ -55,7 +55,7 @@ states on the screens that need them.
 Single REST endpoint (Guidelines §3.2):
 
 ```
-POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent
+POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent
 Header: x-goog-api-key: <key>        ← key never in the URL, never logged
 Body:   generationConfig.responseMimeType = "application/json", temperature 0.2
 ```
@@ -71,6 +71,13 @@ cards are always renderable — no fragile markdown walls.
 expenses (grounding, so advice ties to real spending) and returns:
 `{summary, allocations[{label,percent,amount,advice}], tips[], watchOuts[]}`.
 Percents are clamped 0–100 and missing amounts are recomputed locally.
+
+**503 resilience:** if the primary Flash model is momentarily overloaded
+(HTTP 503 — observed live on 16 Dec), the client automatically retries the
+next Flash model (`gemini-3.1-flash-lite`, then `gemini-3.5-flash`) before
+surfacing the friendly error card + Retry. The primary model is configured
+in `local.properties` as `GEMINI_MODEL` (BuildConfig), because `gemini-2.5-flash`
+was retired for new users in Dec 2026 (see AI_LOG Bug #7).
 
 Full prompt texts live in `data/GeminiClient.kt` (`categorize()` /
 `weeklyPlan()`) — read them before the defense.

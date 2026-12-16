@@ -13,7 +13,7 @@ import java.net.URL
 import java.net.UnknownHostException
 
 /** User-presentable failure. Messages never contain the API key or raw URLs. */
-class GeminiException(message: String) : Exception(message)
+class GeminiException(message: String, val httpCode: Int = 0) : Exception(message)
 
 /**
  * Minimal Gemini REST client (Guidelines §3.2 checklist):
@@ -23,13 +23,15 @@ class GeminiException(message: String) : Exception(message)
  *    instead of fragile markdown text
  *  - strict prompt contract + defensive parsing with fallbacks
  *  - timeouts and friendly offline/HTTP error messages
+ *  - on HTTP 503 (model overloaded) it automatically retries the next Flash
+ *    model in the fallback chain (see [postWithFallback])
  *
  * Only the expense title/amount/note and weekly totals are sent — no names,
  * accounts, photos, or location are ever included.
  */
 class GeminiClient(
     private val apiKey: String,
-    private val model: String = "gemini-2.5-flash"
+    private val model: String = "gemini-3.5-flash-lite"
 ) {
 
     suspend fun categorize(
@@ -57,13 +59,15 @@ class GeminiClient(
             append("\nSavings goal: ${oneLine(settings.savingsGoal, 80)} (${settings.savingsTargetPercent}% of allowance)")
         }
 
-        val json = JSONObject(postJson(prompt))
+        val json = JSONObject(postWithFallback(prompt, maxTokens = 2048))
         val rawCategory = json.optString("category").trim()
         // Bug #3 guard: never trust a hallucinated category name.
         val category = if (Categories.isValid(rawCategory)) rawCategory else Categories.OTHER
         val rawBucket = json.optString("bucket").trim()
         val bucket = if (rawBucket in Buckets.ALL) rawBucket else Categories.bucketFor(category)
-        val tip = json.optString("tip").trim().ifBlank {
+        // Guard: some models return a non-string tip (e.g. 0) — optString
+        // would surface it literally as "0", so only accept real strings.
+        val tip = (json.opt("tip") as? String)?.trim().orEmpty().ifBlank {
             "Saved under $category — tap a category chip above if that looks wrong."
         }
         val reason = json.optString("reason").trim()
@@ -110,14 +114,15 @@ class GeminiClient(
             }
         }
 
-        val json = JSONObject(postJson(prompt))
+        val json = JSONObject(postWithFallback(prompt, maxTokens = 4096))
         val allocations = mutableListOf<Allocation>()
         val allocArray = json.optJSONArray("allocations") ?: JSONArray()
         for (i in 0 until allocArray.length()) {
             val a = allocArray.optJSONObject(i) ?: continue
             val label = a.optString("label").trim()
             if (label.isBlank()) continue
-            val percent = a.optInt("percent", 0).coerceIn(0, 100)
+            // Some models emit percent as a JSON string ("20") — accept both.
+            val percent = (a.optString("percent").toIntOrNull() ?: a.optInt("percent", 0)).coerceIn(0, 100)
             var amount = a.optDouble("amount", 0.0)
             if (amount <= 0.0 && percent > 0 && settings.weeklyAllowance > 0) {
                 amount = settings.weeklyAllowance * percent / 100.0
@@ -147,8 +152,8 @@ class GeminiClient(
      * message for every expected failure: no connection, timeout, quota,
      * bad key, unexpected HTTP status.
      */
-    private suspend fun postJson(prompt: String): String = withContext(Dispatchers.IO) {
-        val connection = (URL(ENDPOINT_BASE + model + ":generateContent")
+    private suspend fun postJson(prompt: String, maxTokens: Int, modelName: String): String = withContext(Dispatchers.IO) {
+        val connection = (URL(ENDPOINT_BASE + modelName + ":generateContent")
             .openConnection() as HttpURLConnection).apply {
             requestMethod = "POST"
             connectTimeout = 15_000
@@ -170,7 +175,7 @@ class GeminiClient(
                     "generationConfig", JSONObject()
                         .put("temperature", 0.2)
                         .put("responseMimeType", "application/json")
-                        .put("maxOutputTokens", 1200)
+                        .put("maxOutputTokens", maxTokens)
                 )
             connection.outputStream.use { it.write(payload.toString().toByteArray(Charsets.UTF_8)) }
 
@@ -179,7 +184,7 @@ class GeminiClient(
                 ?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }
                 ?: ""
             if (code !in 200..299) {
-                throw GeminiException(httpErrorMessage(code))
+                throw GeminiException(httpErrorMessage(code), code)
             }
             extractText(body)
         } catch (e: CancellationException) {
@@ -197,6 +202,30 @@ class GeminiClient(
         }
     }
 
+    /**
+     * Tries the configured model, then Flash fallbacks, **only** when the
+     * failure is HTTP 503 (model overloaded — a transient capacity spike we
+     * observed live on 16 Dec when lite saturated). Other errors (bad key,
+     * offline, timeout) fail immediately with their friendly message, and
+     * the UI's Retry button remains the last resort. This keeps a defense
+     * demo alive if one model pool is momentarily saturated.
+     */
+    private suspend fun postWithFallback(prompt: String, maxTokens: Int): String {
+        val models = listOf(model, "gemini-3.1-flash-lite", "gemini-3.5-flash").distinct()
+        var lastError: GeminiException? = null
+        for (candidate in models) {
+            try {
+                return postJson(prompt, maxTokens, candidate)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: GeminiException) {
+                if (e.httpCode != 503) throw e
+                lastError = e
+            }
+        }
+        throw lastError ?: GeminiException("Gemini is unavailable right now. Please try again later.", 503)
+    }
+
     private fun extractText(responseBody: String): String {
         val root = runCatching { JSONObject(responseBody) }.getOrElse {
             throw GeminiException("Gemini returned an unreadable response. Please try again.")
@@ -204,7 +233,16 @@ class GeminiClient(
         val candidates = root.optJSONArray("candidates")
         val first = candidates?.optJSONObject(0)
         val parts = first?.optJSONObject("content")?.optJSONArray("parts")
-        val text = parts?.optJSONObject(0)?.optString("text")?.trim().orEmpty()
+        val texts = mutableListOf<String>()
+        if (parts != null) {
+            for (i in 0 until parts.length()) {
+                val t = parts.optJSONObject(i)?.optString("text")?.trim().orEmpty()
+                if (t.isNotBlank()) texts += t
+            }
+        }
+        // Thinking-capable models may include thought parts before the final
+        // answer; the final JSON text is the last part starting with '{'.
+        val text = texts.lastOrNull { it.startsWith("{") } ?: texts.lastOrNull().orEmpty()
         if (text.isBlank()) {
             throw GeminiException("Gemini returned an empty response. Please try again.")
         }
