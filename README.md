@@ -8,9 +8,8 @@ Native Android (Kotlin + Jetpack Compose Material 3) + Google Gemini API
 Settings — editable frames mirroring the Compose screens. Set the file's
 sharing to "Anyone with the link can view" in Figma before submitting.)
 
-> **Fill in before submission:** Student Name: Leonard Vince Cabillada  
-> Student ID: 2023-2138 • Year & Section: BSIT-3F
-> Final APK name: Cabillada_BaonCoach.apk 
+> **Student:** Leonard Vince Cabillada • **ID:** 2023-2138 • **Year & Section:** BSIT-3F  
+> Final APK name: `Cabillada_BaonCoach.apk`
 
 ---
 
@@ -138,7 +137,7 @@ $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 ```
 
 **Submission APK:** copy `app-debug.apk` and rename it to
-`<LastName>_BaonCoach.apk`, then install-test that exact file on a phone or
+`Cabillada_BaonCoach.apk`, then install-test that exact file on a phone or
 emulator. (The debug APK is signed for local testing; a signed release via
 Build → Generate Signed App Bundle is optional extra credit, not required.)
 
@@ -186,7 +185,7 @@ BaonCoach/
       categorize + coach with Live Gemini chips, after the Bug #7 model fix);
       device-test entries + bugs logged in `AI_LOG.md` §C/§D; `.gitignore`
       key hygiene verified (tracked-files secret scan clean).
-- [ ] **M4 (Wk 18):** `<LastName>_BaonCoach.apk`, GitHub repo (exclude
+- [ ] **M4 (Wk 18):** `Cabillada_BaonCoach.apk`, GitHub repo (exclude
       `build/`, `.gradle/`, `local.properties`), `docs/screenshots/` (11 captures in 01–11; submit the recommended six),
       `AI_LOG.md`, 5–7 min live demo + defense (cheat sheet below).
 

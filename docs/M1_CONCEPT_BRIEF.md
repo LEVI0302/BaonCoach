@@ -1,7 +1,8 @@
 # M1 Concept Brief + UI/UX Blueprint — BaonCoach
 
-*ITMSD 1 Final Project (DOrSU FaCET) • Week 15 deliverable draft — fill in
-your name/ID/section and adapt the wording in your own voice before submitting.*
+*ITMSD 1 Final Project (DOrSU FaCET) • Week 15 deliverable*
+
+**Student:** Leonard Vince Cabillada • **ID:** 2023-2138 • **Section:** BSIT-3F
 
 ## 1. Concept brief (1 page)
 

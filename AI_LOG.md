@@ -85,8 +85,8 @@ Tested **during scaffolding on the dev PC (15 Dec 2026)**:
       launch `Status: ok`, process alive through the full walkthrough, zero
       FATAL lines in logcat. Phone install + cold launch also verified 15 Dec on
       the SM-F741W and the full flow tests were run live on it 16 Dec (see
-      Live bullet below); renaming to `<LastName>_BaonCoach.apk` is still
-      yours in Week 17.)
+      Live bullet below); the renamed `Cabillada_BaonCoach.apk` was
+      install-tested on the phone 16 Dec.)
 - [x] **Live** Gemini happy path on the physical phone (16 Dec, after Bug #7 model fix): Smart Categorize (jeep fare → Transport • Needs, "Live Gemini" chip) and Weekly Coach (live plan with allocations/tips/watch-outs, "Live Gemini" chip) both succeeded; Demo Mode turned OFF in Settings first. Screenshots: `09-live-categorize.png`, `10-live-coach-plan.png`.
 - [x] Persistence (emulator): added the jeep expense + generated a coach plan →
       force-stop → relaunch → Home shows normally (onboarding skipped) and the
