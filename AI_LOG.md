@@ -106,7 +106,8 @@ Tested **during scaffolding on the dev PC (15 Dec 2026)**:
 - [x] Capture screenshots + build Figma frames: 8 emulator PNGs + 3 live-phone PNGs in
       `docs/screenshots/01–11` (submit the recommended six: 01 Welcome,
       05 AI result (Demo), 06 History, 09 Live categorize, 10 Live coach,
-      11 Bad-key error) and the 7-frame Figma file in P6 above.
+      11 Bad-key error) and the 7-frame Figma file in P6 above. Public link
+      sharing verified 16 Dec from a logged-out browser (all 7 frames visible).
 
 ## E. Key-security verification (run before every commit/submission)
 
